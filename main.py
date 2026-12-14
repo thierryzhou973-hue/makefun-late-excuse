@@ -1,10 +1,22 @@
+"""The Funniest One-Line Late Excuse - original entry."""
+
 import os
 
-# One-line late excuse, single sentence, under the 160-character gate.
-line = ("Sorry I'm late — my Uber took a shortcut through a wedding parade, "
-        "so I arrived both late and, technically, married.")
-assert 1 <= len(line) <= 160 and "\n" not in line
+EXCUSE = (
+    "Sorry I'm late: my houseplant staged an intervention "
+    "about my alarm clock, and honestly, it had a point."
+)
 
-os.makedirs("/output", exist_ok=True)
-with open("/output/entry.txt", "w", encoding="utf-8") as f:
-    f.write(line)
+
+def main() -> None:
+    assert len(EXCUSE) <= 160, f"Excuse too long: {len(EXCUSE)} chars"
+    assert "\n" not in EXCUSE
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(EXCUSE + "\n")
+    print(EXCUSE)
+    print(f"({len(EXCUSE)} characters)")
+
+
+if __name__ == "__main__":
+    main()
